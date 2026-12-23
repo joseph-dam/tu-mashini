@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Флашкарти по физика – ТУ София</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Флашкарти по физика</h1>
+  <nav id="decks" aria-label="Предмет"></nav>
+  <select id="topic" aria-label="Тема"></select>
+
+  <div id="card" tabindex="0" role="button" aria-live="polite">
+    <p id="meta"></p>
+    <div id="question"></div>
+    <div id="answer" hidden></div>
+    <p id="hint">Натисни, за да видиш отговора</p>
+  </div>
+
+  <div class="controls">
+    <button id="prev" type="button">← Назад</button>
+    <span id="counter"></span>
+    <button id="next" type="button">Напред →</button>
+  </div>
+  <div class="controls">
+    <button id="shuffle" type="button" aria-pressed="false">Разбъркване</button>
+    <a id="download" download>Свали за Anki</a>
+  </div>
+
+  <footer>
+    <p>Клавиши: ← → за смяна на картата, интервал за обръщане. На телефон може и с плъзгане.</p>
+    <p>Картите са съставени по лекциите и може да съдържат грешки – проверявай с тях.</p>
+  </footer>
+</main>
+
+<script src="data/cards.js"></script>
+<script src="app.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</body>
+</html>
