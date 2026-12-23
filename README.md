@@ -1,11 +1,12 @@
 # tu-mashini
 
-Учебни материали за студенти от ТУ – София.
+Разни материали
 
 ## Флашкарти по физика
 
-**Страница:** https://joseph-dam.github.io/tu-mashini/
+**Страница:** `https://joseph-dam.github.io/tu-mashini/flashcard-page/`
 
-Файловете за Anki (десктоп и Android) са в [`flashcards/`](flashcards/): в Anki избери **Import** и посочи `.txt` файла.
+Файл за Anki (и Ankidroid) са в [`flashcard-page/flashcards/`](flashcard-page/flashcards/)
+`**Import** -> `.txt` файл`
 
-След промяна на картите: `python3 tools/build.py`
+След промяна на картите: `python3 flashcard-page/tools/build.py`

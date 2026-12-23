@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-let deck, order = [], pos = 0, shuffled = false;
+let deck, order = [], pos = 0;
 
 function typeset() {
   if (window.MathJax?.typesetPromise) MathJax.typesetPromise([$("card")]);
@@ -11,14 +11,12 @@ function show() {
   $("question").innerHTML = card.q;
   $("answer").innerHTML = card.a;
   $("answer").hidden = true;
-  $("hint").hidden = false;
   $("counter").textContent = `${pos + 1} / ${order.length}`;
   typeset();
 }
 
 function flip() {
   $("answer").hidden = !$("answer").hidden;
-  $("hint").hidden = !$("answer").hidden;
 }
 
 function move(step) {
@@ -29,7 +27,7 @@ function move(step) {
 function reorder() {
   const topic = Number($("topic").value);
   order = deck.cards.filter(c => !topic || c.t === topic);
-  if (shuffled) {
+  if ($("shuffle").checked) {
     for (let i = order.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [order[i], order[j]] = [order[j], order[i]];
@@ -71,11 +69,18 @@ for (const d of DECKS) {
 $("topic").onchange = reorder;
 $("prev").onclick = () => move(-1);
 $("next").onclick = () => move(1);
-$("shuffle").onclick = () => {
-  shuffled = !shuffled;
-  $("shuffle").setAttribute("aria-pressed", shuffled);
-  reorder();
+function setShuffle(on) {
+  $("shuffle").checked = on;
+  $("ordered").classList.toggle("active", !on);
+  $("shuffled").classList.toggle("active", on);
+  reorder(); // при всяко включване редът е нов
+}
+$("shuffle").onclick = e => {
+  setShuffle($("shuffle").checked);
+  if (e.detail) $("shuffle").blur(); // след клик с мишка стрелките пак сменят картите
 };
+$("ordered").onclick = () => setShuffle(false);
+$("shuffled").onclick = () => setShuffle(true);
 
 let startX = 0, startY = 0, swiped = false;
 $("card").addEventListener("touchstart", e => {
@@ -95,11 +100,14 @@ $("card").addEventListener("touchend", e => {
 $("card").onclick = () => { if (!swiped) flip(); swiped = false; };
 
 document.addEventListener("keydown", e => {
-  if (e.target.closest("select, button, a")) return;
+  if (e.target.closest("select")) return;
+  // интервал и Enter върху бутон или връзка си остават за самия бутон
+  if ((e.key === " " || e.key === "Enter") && e.target.closest("button, a, input")) return;
   if (e.key === "ArrowLeft") move(-1);
   else if (e.key === "ArrowRight") move(1);
   else if (e.key === " " || e.key === "Enter") { e.preventDefault(); flip(); }
 });
 
+$("ordered").classList.add("active");
 selectDeck(DECKS[0]);
 window.addEventListener("load", typeset);
