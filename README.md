@@ -8,6 +8,6 @@
 
 Файл за Anki (и Ankidroid) са в [`flashcard-page/flashcards/`](flashcard-page/flashcards/)
 
-`**Import**` -> `.txt` файл
+`Import` -> `.txt` файл
 
 След промяна на картите: `python3 flashcard-page/tools/build.py`
